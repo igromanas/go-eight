@@ -15,7 +15,7 @@ const (
 )
 
 type Parcel struct {
-	Number    int64
+	Number    int
 	Client    int
 	Status    string
 	Address   string
@@ -67,7 +67,7 @@ func (s ParcelService) PrintClientParcels(client int) error {
 	return nil
 }
 
-func (s ParcelService) NextStatus(number int64) error {
+func (s ParcelService) NextStatus(number int) error {
 	parcel, err := s.store.Get(number)
 	if err != nil {
 		return err
@@ -88,11 +88,11 @@ func (s ParcelService) NextStatus(number int64) error {
 	return s.store.SetStatus(number, nextStatus)
 }
 
-func (s ParcelService) ChangeAddress(number int64, address string) error {
+func (s ParcelService) ChangeAddress(number int, address string) error {
 	return s.store.SetAddress(number, address)
 }
 
-func (s ParcelService) Delete(number int64) error {
+func (s ParcelService) Delete(number int) error {
 	return s.store.Delete(number)
 }
 
